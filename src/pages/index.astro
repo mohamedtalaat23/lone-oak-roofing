@@ -1,0 +1,241 @@
+---
+import { Check, Plus, MapPin, ArrowUp, Phone, ArrowUpRight } from '@lucide/astro'
+import displayFont from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url'
+import { company as c, links } from '../company'
+import Header from '../components/Header.astro'
+import Brand from '../components/Brand.astro'
+import Hero from '../components/Hero.astro'
+import Services from '../components/Services.astro'
+import Projects from '../components/Projects.astro'
+import Estimate from '../components/Estimate.astro'
+import '../styles/site.css'
+const steps = [
+  [
+    'Inspect the roof',
+    'Show us where you noticed a problem. We check the roof, photograph our findings, and explain the cause.',
+  ],
+  [
+    'Choose a plan',
+    'Review an itemized estimate, compare materials, and pick a date that works for you.',
+  ],
+  [
+    'Finish the job',
+    'We protect the landscaping, complete the work, sweep for nails, and walk you through the result.',
+  ],
+]
+const questions = [
+  [
+    'Do I need repairs or a full replacement?',
+    'If the damage is confined to one area and the surrounding roof is sound, a repair may be enough. Repeated leaks, widespread wear, or brittle shingles can make replacement the better option. We’ll show you the affected areas in photos.',
+  ],
+  [
+    'What does a free estimate include?',
+    'The estimate lists the work, materials, labor, and disposal costs. We also flag possible extras, like replacing damaged decking that only becomes visible during tear-off.',
+  ],
+  [
+    'How long will my roof replacement take?',
+    'A straightforward residential roof may take a day or two. Steep slopes, complex rooflines, hidden damage, and weather can extend the schedule. Your estimate includes a proposed timeline.',
+  ],
+  [
+    'Can you check my roof after a hailstorm?',
+    'Yes. We inspect shingles, flashing, and vents, then provide photos and a written scope of work. Your insurer determines what your policy covers.',
+  ],
+  [
+    'Which roofing materials do you work with?',
+    'We work with architectural asphalt shingles and standing seam metal on homes, plus membrane systems for low-slope commercial roofs. We can compare options for your roof pitch and budget.',
+  ],
+]
+---
+
+<!doctype html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{c.name} | {c.city} &amp; {c.region} Roofers — Demo</title>
+    <meta
+      name="description"
+      content={c.intro + ' Explore sample projects and try the free estimate demo.'}
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#1e211f" />
+    <meta property="og:title" content={c.name + ' | Roofing website demo'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:description" content={c.intro} />
+    <link rel="icon" href={import.meta.env.BASE_URL + 'oak.svg'} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main">
+      <Hero />
+      <Services />
+      <Projects />
+      <section id="about" class="wrap pad split">
+        <img
+          data-reveal
+          loading="lazy"
+          src={import.meta.env.BASE_URL + 'images/crew.webp'}
+          alt="Two roofers in safety harnesses securing shingles"
+          width="1260"
+          height="840"
+        />
+        <div>
+          <p class="kicker">Why {c.brand}</p>
+          <h2>
+            Know what’s going
+            <br />
+            on up there<span>.</span>
+          </h2>
+          <p>
+            Most of our work happens out of sight. We bring it back down to ground level so you can see
+            what you’re paying for.
+          </p>
+          <ul>
+            {[
+              'Photos of the issues we find',
+              'A written scope before work begins',
+              'Your approval before any extra work',
+              'A final walkthrough and magnetic nail sweep',
+            ].map((item) => (
+              <li>
+                <Check size={19} />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <a href="#estimate" class="text-link">
+            Get a free estimate <ArrowUpRight size={18} />
+          </a>
+        </div>
+      </section>
+      <section class="process pad">
+        <div class="wrap">
+          <p class="kicker">How it works</p>
+          <h2>
+            Three simple steps<span>.</span>
+          </h2>
+          <ol class="grid md:grid-cols-3 gap-8 md:gap-12">
+            {steps.map(([head, text], i) => (
+              <li data-reveal>
+                <b>0{i + 1}</b>
+                <h3>{head}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section class="quotes pad dark">
+        <div class="wrap">
+          <p class="kicker">Demonstration testimonials</p>
+          <h2 class="sr-only">Sample customer stories</h2>
+          <div class="grid md:grid-cols-2">
+            {c.examples.map((ex) => (
+              <figure>
+                <blockquote>“{ex.quote}”</blockquote>
+                <figcaption>
+                  {ex.by} &nbsp; / &nbsp; {ex.city}, {c.state}
+                  <span>{ex.service} · Fictional example</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="areas" class="wrap pad split">
+        <div>
+          <p class="kicker">Service areas</p>
+          <h2>
+            Serving {c.city} &amp;
+            <br />
+            {c.region}<span>.</span>
+          </h2>
+          <a class="text-link" href="#estimate">
+            Request a local estimate <ArrowUpRight size={18} />
+          </a>
+        </div>
+        <ul class="grid grid-cols-2">
+          {c.areas.map((city) => (
+            <li>
+              <MapPin size={17} />
+              {city}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="wrap pad split" id="faq">
+        <div>
+          <p class="kicker">FAQs</p>
+          <h2>
+            Roofing questions<span>.</span>
+          </h2>
+        </div>
+        <div>
+          {questions.map(([q, a]) => (
+            <details>
+              <summary>
+                {q}
+                <Plus />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <Estimate />
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="footer-head">
+          <Brand />
+          <nav aria-label="Footer" class="flex flex-wrap gap-5">
+            {links.map(([name, href]) => (
+              <a href={href}>{name}</a>
+            ))}
+          </nav>
+          <a class="phone flex gap-2 items-center" href={c.tel}>
+            <Phone size={18} />
+            {c.phone}
+          </a>
+        </div>
+        <div class="fine">
+          <p>
+            © {new Date().getFullYear()} {c.name} · Demonstration website. Fictional business, sample
+            projects, and AI-generated images.
+          </p>
+          <a class="flex items-center gap-2" href="#top">
+            Back to top <ArrowUp size={16} />
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import { gsap } from 'gsap'
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return
+              observer.unobserve(entry.target)
+              gsap.from(entry.target, {
+                y: 18,
+                opacity: 0.65,
+                duration: 0.58,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+              })
+            })
+          },
+          { threshold: 0.06 },
+        )
+        document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el))
+        return () => observer.disconnect()
+      })
+    </script>
+  </body>
+</html>
+

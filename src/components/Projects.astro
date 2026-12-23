@@ -1,0 +1,79 @@
+---
+import { ChevronsLeftRight, MapPin } from '@lucide/astro'
+import EstimateLink from './EstimateLink.astro'
+import { company as c } from '../company'
+---
+
+<section id="work" class="dark pad">
+  <div class="wrap">
+    <div class="section-heading">
+      <div>
+        <p class="kicker">Project gallery</p>
+        <h2>
+          Before &amp; after<span>.</span>
+        </h2>
+      </div>
+      <p>
+        Drag the handle to compare each sample project.
+        <br />
+        Images are illustrative.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-9 md:gap-6">
+      {c.projects.map((p) => (
+        <figure data-reveal>
+          <div class="comparison relative">
+            <img
+              src={import.meta.env.BASE_URL + 'images/' + p.id + '-new.webp'}
+              loading="lazy"
+              alt={p.after}
+              width="762"
+              height="506"
+            />
+            <img
+              src={import.meta.env.BASE_URL + 'images/' + p.id + '-old.webp'}
+              loading="lazy"
+              alt={p.before}
+              width="762"
+              height="506"
+            />
+            <span>Before</span>
+            <span>After</span>
+            <div class="handle">
+              <ChevronsLeftRight size={24} />
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label={'Compare ' + p.name + ', percentage of before photo'}
+            />
+          </div>
+          <figcaption>
+            <h3>{p.name}</h3>
+            <span>
+              <MapPin size={15} />
+              {p.city}, {c.state}
+            </span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <EstimateLink class="gallery-cta" />
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLInputElement>('.comparison input').forEach((slider) => {
+    const sync = () => {
+      const view = slider.parentElement!
+      const ratio = slider.valueAsNumber
+      view.style.setProperty('--reveal', ratio + '%')
+      const [before, after] = view.querySelectorAll('span')
+      before.hidden = ratio < 25
+      after.hidden = ratio > 75
+    }
+    slider.addEventListener('input', sync)
+    sync()
+  })
+</script>

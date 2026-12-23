@@ -1,0 +1,62 @@
+---
+import { Plus, ArrowUpRight } from '@lucide/astro'
+import { company as c } from '../company'
+---
+
+<section id="services" class="wrap pad">
+  <div class="split">
+    <div>
+      <p class="kicker">Our services</p>
+      <h2>
+        Roofing services<span>.</span>
+      </h2>
+      <div class="service-list">
+        {c.services.map((s, i) => (
+          <details name="service" open={i === 0}>
+            <summary>
+              <span class="number">0{i + 1}</span>
+              {s.name}
+              <Plus />
+            </summary>
+            <div>
+              <p>{s.text}</p>
+              <a class="text-link" data-service={s.name} href="#estimate">
+                Get a free estimate <ArrowUpRight size={18} />
+              </a>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+    <div class="service-photo relative" data-reveal>
+      {c.services.map((s, i) => (
+        <img
+          class:list={{ active: i === 0 }}
+          src={import.meta.env.BASE_URL + 'images/' + s.photo + '.webp'}
+          loading="lazy"
+          alt=""
+          width="621"
+          height="621"
+        />
+      ))}
+    </div>
+  </div>
+</section>
+<script>
+  const panels = document.querySelectorAll<HTMLDetailsElement>('.service-list details')
+  const pics = document.querySelectorAll('.service-photo img')
+  panels.forEach(
+    (panel, i) =>
+      (panel.ontoggle = () => {
+        if (panel.open) pics.forEach((pic, j) => pic.classList.toggle('active', i === j))
+      }),
+  )
+  document.querySelectorAll<HTMLElement>('[data-choice]').forEach(
+    (link) =>
+      (link.onclick = () => {
+        const selected = panels[Number(link.dataset.choice)]
+        selected.open = true
+        selected.querySelector('summary')?.focus({ preventScroll: true })
+      }),
+  )
+</script>

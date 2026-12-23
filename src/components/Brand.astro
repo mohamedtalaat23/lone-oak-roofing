@@ -1,0 +1,10 @@
+---
+import { company as c } from '../company'
+---
+
+<a class="brand inline-flex items-center" href="#top">
+  <img src={import.meta.env.BASE_URL + 'oak.svg'} alt="" width="62" height="50" />
+  <span>
+    {c.brand} <small>{c.trade}</small>
+  </span>
+</a>

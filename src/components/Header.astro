@@ -1,0 +1,91 @@
+---
+import { Phone, Menu, X, ChevronDown } from '@lucide/astro'
+import Brand from './Brand.astro'
+import EstimateLink from './EstimateLink.astro'
+import { company as c, links } from '../company'
+---
+
+<header class="mast">
+  <div class="wrap flex items-center justify-between">
+    <Brand />
+    <button class="menu-switch" aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false">
+      <Menu />
+      <X />
+    </button>
+    <nav id="nav" aria-label="Main">
+      <div class="services-nav">
+        <button class="flex items-center gap-1" aria-controls="service-menu" aria-expanded="false">
+          Services <ChevronDown size={15} />
+        </button>
+        <div id="service-menu" hidden>
+          {c.services.map((s, i) => (
+            <a href="#services" data-choice={i}>
+              {s.name}
+            </a>
+          ))}
+        </div>
+      </div>
+      {links.slice(1).map(([name, href]) => (
+        <a href={href}>{name}</a>
+      ))}
+      <a class="mobile-phone" href={c.tel}>
+        <Phone size={18} />
+        {c.phone}
+      </a>
+    </nav>
+    <div class="head-actions flex items-center">
+      <a class="phone flex items-center gap-2" href={c.tel}>
+        <Phone size={19} stroke-width={2.4} />
+        {c.phone}
+      </a>
+      <EstimateLink label="Free Estimate" />
+    </div>
+  </div>
+</header>
+<nav class="dock" aria-label="Quick contact">
+  <a href={c.tel} class="flex items-center justify-center gap-2">
+    <Phone size={18} />
+    Call Now
+  </a>
+  <EstimateLink label="Free Estimate" />
+</nav>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('.menu-switch')!
+  const services = document.querySelector<HTMLButtonElement>('.services-nav button')!
+  const panel = document.getElementById('service-menu')!
+  const expanded = (b: HTMLElement) => b.getAttribute('aria-expanded') === 'true'
+  function close() {
+    panel.hidden = true
+    services.setAttribute('aria-expanded', 'false')
+    menu.setAttribute('aria-expanded', 'false')
+  }
+  menu.onclick = () => (expanded(menu) ? close() : menu.setAttribute('aria-expanded', 'true'))
+  services.onclick = () => {
+    panel.hidden = !panel.hidden
+    services.setAttribute('aria-expanded', String(!panel.hidden))
+  }
+  document.addEventListener('click', (e) => {
+    const target = e.target as Element
+    if (target.closest('a') || !target.closest('nav,.menu-switch')) close()
+  })
+  document.addEventListener('focusin', (e) => {
+    const target = e.target as Element
+    if (!target.closest('nav,.menu-switch')) close()
+    else if (!target.closest('.services-nav')) {
+      panel.hidden = true
+      services.setAttribute('aria-expanded', 'false')
+    }
+  })
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return
+    if (!panel.hidden) {
+      panel.hidden = true
+      services.setAttribute('aria-expanded', 'false')
+      services.focus()
+    } else if (expanded(menu)) {
+      close()
+      menu.focus()
+    }
+  })
+  matchMedia('(max-width: 1050px)').addEventListener('change', close)
+</script>

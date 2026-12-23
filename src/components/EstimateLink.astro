@@ -1,0 +1,14 @@
+---
+import { ArrowUpRight } from '@lucide/astro'
+interface Props {
+  label?: string
+  service?: string
+  class?: string
+}
+const { label = 'Get a Free Estimate', service, class: styles } = Astro.props
+---
+
+<a href="#estimate" class:list={['btn', styles]} data-service={service}>
+  {label}
+  <ArrowUpRight size={20} stroke-width={2.25} />
+</a>

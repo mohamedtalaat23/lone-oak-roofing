@@ -1,0 +1,152 @@
+---
+import { ArrowUpRight, Phone, CircleCheck, RotateCcw } from '@lucide/astro'
+import { company as c } from '../company'
+---
+
+<section class="dark pad" id="estimate">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Free estimate</p>
+      <h2>
+        Let’s talk about
+        <br />
+        your roof<span>.</span>
+      </h2>
+      <p>
+        Tell us what’s happening, even if you’re not sure what to call it. Start with an inspection or
+        choose a specific service.
+      </p>
+      <a class="phone flex items-center gap-3" href={c.tel}>
+        <Phone size={24} />
+        {c.phone}
+      </a>
+    </div>
+    <div class="estimate-box">
+      <form autocomplete="off" method="dialog" novalidate>
+        <h3>Request a free estimate</h3>
+        <p>
+          <strong>Demo form.</strong> Use sample details only. Nothing is sent or stored.
+        </p>
+        <div class="fields grid grid-cols-2 gap-4">
+          <label class="col-span-2">
+            Full name
+            <input
+              type="text"
+              required
+              maxlength="90"
+              placeholder="Taylor Lee"
+              aria-describedby="name-error"
+            />
+            <small id="name-error">Enter a sample name.</small>
+          </label>
+          <label>
+            Phone number
+            <input
+              type="tel"
+              required
+              maxlength="24"
+              placeholder="(512) 555-0100"
+              aria-describedby="phone-error"
+            />
+            <small id="phone-error">Enter a 10-digit US phone number.</small>
+          </label>
+          <label>
+            ZIP code
+            <input
+              inputmode="numeric"
+              required
+              maxlength="5"
+              placeholder="78701"
+              pattern="[0-9]{5}"
+              aria-describedby="zip-error"
+            />
+            <small id="zip-error">Enter a 5-digit ZIP code.</small>
+          </label>
+          <label class="col-span-2">
+            Service needed
+            <select id="service" required aria-describedby="service-error">
+              <option value="">Select a service</option>
+              {c.services.map((s) => (
+                <option>{s.name}</option>
+              ))}
+              <option>Not sure yet</option>
+            </select>
+            <small id="service-error">Choose a service or “Not sure yet”.</small>
+          </label>
+        </div>
+        <button class="btn w-full" type="submit" disabled>
+          Request Free Estimate <ArrowUpRight size={20} />
+        </button>
+        <noscript>Enable JavaScript to try this demo.</noscript>
+      </form>
+      <div class="success" hidden tabindex="-1" role="status">
+        <CircleCheck size={48} />
+        <h3>Demo complete</h3>
+        <p>
+          Your sample request passed validation. Nothing was sent or saved, and no visit was scheduled.
+        </p>
+        <button type="button" class="text-link">
+          Try another estimate <RotateCcw size={16} />
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const form = document.querySelector('form')!
+  const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input,select'))
+  const success = document.querySelector<HTMLElement>('.success')!
+  const service = document.querySelector<HTMLSelectElement>('#service')!
+  function validate(field: (typeof fields)[number]) {
+    let valid = field.validity.valid && field.value.trim().length > 0
+    if (field.type === 'tel') {
+      const digits = field.value.replace(/[^0-9]/g, '')
+      valid = /^\+?[0-9(). -]+$/.test(field.value.trim()) && /^1?\d{10}$/.test(digits)
+    }
+    field.setAttribute('aria-invalid', String(!valid))
+    return valid
+  }
+  function reset() {
+    form.reset()
+    fields.forEach((field) => field.removeAttribute('aria-invalid'))
+    success.hidden = true
+    form.hidden = false
+  }
+  fields.forEach((field) =>
+    field.addEventListener('input', () => {
+      if (field.hasAttribute('aria-invalid')) validate(field)
+    }),
+  )
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const invalid = fields.filter((f) => !validate(f))
+    if (invalid.length) {
+      invalid[0].focus()
+      invalid[0].scrollIntoView({ block: 'center' })
+      return
+    }
+    reset()
+    form.hidden = true
+    success.hidden = false
+    success.focus()
+  })
+  success.querySelector('button')!.onclick = () => {
+    reset()
+    fields[0].focus()
+  }
+  document.querySelectorAll<HTMLAnchorElement>('a[href="#estimate"]').forEach(
+    (link) =>
+      (link.onclick = () => {
+        if (form.hidden) reset()
+        if (matchMedia('(max-width: 767px)').matches) {
+          requestAnimationFrame(() => form.parentElement?.scrollIntoView({ block: 'start' }))
+        }
+        if (link.dataset.service) {
+          service.value = link.dataset.service
+          service.removeAttribute('aria-invalid')
+        }
+      }),
+  )
+  window.addEventListener('pagehide', reset)
+  form.querySelector('button')!.disabled = false
+</script>

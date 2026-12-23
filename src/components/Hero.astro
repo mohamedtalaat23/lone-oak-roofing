@@ -1,0 +1,156 @@
+---
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowDown,
+  Info,
+  X,
+  ClipboardCheck,
+  Handshake,
+  Layers,
+} from '@lucide/astro'
+import EstimateLink from './EstimateLink.astro'
+import { company as c } from '../company'
+---
+
+<section class="hero relative isolate text-white" aria-labelledby="headline">
+  <div class="hero-photos absolute inset-0 -z-10">
+    <picture class="active">
+      <source media="(max-width: 680px)" srcset={import.meta.env.BASE_URL + 'images/limestone-mobile.webp'} />
+      <img
+        src={import.meta.env.BASE_URL + 'images/limestone.webp'}
+        alt="Charcoal shingle roof over a limestone home framed by live oaks"
+        width="1923"
+        height="818"
+        fetchpriority="high"
+      />
+    </picture>
+    <picture>
+      <img
+        src={import.meta.env.BASE_URL + 'images/crew.webp'}
+        alt="Roofers installing a ridge cap"
+        width="1260"
+        height="840"
+        fetchpriority="low"
+      />
+    </picture>
+    <picture>
+      <img
+        src={import.meta.env.BASE_URL + 'images/farm-new.webp'}
+        alt="Metal roof on a white farmhouse"
+        width="762"
+        height="506"
+        fetchpriority="low"
+      />
+    </picture>
+  </div>
+  <div class="wrap relative">
+    <div class="hero-content">
+      <p class="kicker">
+        {c.city} &amp; {c.region} Roofing
+      </p>
+      <h1 id="headline">
+        {c.headline[0]}
+        <br />
+        {c.headline[1]}<span>.</span>
+      </h1>
+      <p class="intro">{c.intro}</p>
+      <div class="flex hero-actions">
+        <EstimateLink />
+        <a href="#work" class="btn ghost">
+          View Our Work <ArrowDown size={18} />
+        </a>
+      </div>
+    </div>
+    <div class="hero-floor flex items-center justify-between">
+      <button class="demo flex items-center gap-2" aria-haspopup="dialog">
+        <Info size={15} />
+        Demo website
+      </button>
+      <div class="slide-controls flex items-center gap-3">
+        <div class="counter flex items-center gap-3" aria-live="polite" aria-atomic="true">
+          <span class="sr-only">Roof photo </span>
+          <b>01</b>
+          <i></i>
+          <span class="sr-only"> of </span>03
+        </div>
+        <button class="circle" aria-label="Previous roof photo" data-step="-1">
+          <ArrowLeft size={21} />
+        </button>
+        <button class="circle" aria-label="Next roof photo" data-step="1">
+          <ArrowRight size={21} />
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog aria-labelledby="demo-label">
+  <button class="circle" aria-label="Close demo information">
+    <X />
+  </button>
+  <h2 id="demo-label">Demo website</h2>
+  <p>
+    {c.name} is a fictional Texas company. The photos are AI-generated, the projects and testimonials are
+    examples, and the sample phone number doesn’t reach a contractor.
+  </p>
+  <p>Try the estimate form using sample details. Nothing is sent or stored.</p>
+</dialog>
+<section class="benefits" aria-label="What to expect">
+  <h2 class="sr-only">What to expect</h2>
+  <div class="wrap grid grid-cols-2 lg:grid-cols-4">
+    <div>
+      <svg
+        viewBox="0 0 52 50"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.1"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M15 3h11v9l3 2 3-.3 3 1.5 4-.3 3 1 4-.5.4 7 2.6 5.8-1.5 4.6-4.5 2-7 5-1 4 1 4-7-2.8-6-10.3-4-2-4.4 3.8L10 33l-2-5-6-6h13Z" />
+        <path
+          d="m29 20 1.8 3.7 4.2.6-3 2.9.7 4.1-3.7-2-3.7 2 .7-4.1-3-2.9 4.2-.6Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </svg>
+      <div>
+        <h3>Texas Based</h3>
+        <p>Local to {c.region}</p>
+      </div>
+    </div>
+    {[
+      [ClipboardCheck, 'Free Estimates', 'Clear, upfront pricing'],
+      [Layers, 'Quality Materials', 'Built for Texas weather'],
+      [Handshake, 'Personal Service', 'One point of contact'],
+    ].map(([Icon, title, line]) => (
+      <div>
+        <Icon stroke-width={1.6} />
+        <div>
+          <h3>{title}</h3>
+          <p>{line}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  const dialog = document.querySelector('dialog')!
+  document.querySelector('.demo')!.addEventListener('click', () => dialog.showModal())
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog || (e.target as Element).closest('button')) dialog.close()
+  })
+  const photos = Array.from(document.querySelectorAll('.hero-photos picture'))
+  const counter = document.querySelector<HTMLElement>('.counter')!
+  let index = 0
+  document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(
+    (button) =>
+      (button.onclick = () => {
+        index = (index + Number(button.dataset.step) + photos.length) % photos.length
+        photos.forEach((pic, i) => pic.classList.toggle('active', i === index))
+        counter.querySelector('b')!.textContent = String(index + 1).padStart(2, '0')
+        counter.style.setProperty('--position', String(index))
+      }),
+  )
+</script>
+

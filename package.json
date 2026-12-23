@@ -1,0 +1,30 @@
+{
+  "name": "lone-oak-roofing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "build:pages": "node scripts/pages.mjs",
+    "test:pages": "node tests/browser.mjs --pages",
+    "preview": "astro preview",
+    "test": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "@lucide/astro": "^1.0.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^6.0.0",
+    "gsap": "^3.13.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@axe-core/playwright": "^4.10.2",
+    "playwright": "^1.55.0",
+    "typescript": "~5.9.3"
+  }
+}
