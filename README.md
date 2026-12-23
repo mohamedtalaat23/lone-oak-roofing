@@ -2,7 +2,7 @@
 
 A static Astro sales demonstration for a fictional Austin and Central Texas contractor. The site uses TypeScript, Tailwind CSS, Lucide, GSAP and native browser controls. It has no server functions, tracking, external fonts, or form receiver.
 
-[View the live demo on GitHub Pages](https://mohamedtalaat23.github.io/lone-oak-roofing/)
+[GitHub Pages demo](https://mohamedtalaat23.github.io/lone-oak-roofing/) · [Cloudflare Pages demo](https://lone-oak-roofing.pages.dev/)
 
 ## GitHub Pages
 
@@ -43,9 +43,13 @@ For installed Google Chrome, set the environment variable `BROWSER_CHANNEL` to `
 
 To regenerate the offline copy after building, run `node scripts/standalone.mjs`. The resulting HTML bundles images, licenses, fonts, CSS and JavaScript. Use the regular static build for hosting.
 
-## Cloudflare Workers Static Assets
+## Cloudflare Pages
 
-The included `wrangler.jsonc` points to `./dist`. Serve the build at the domain root. No adapter, Worker code or environment secrets are required. Use `pnpm dlx wrangler deploy` only when ready to publish to your own Cloudflare account. The [Cloudflare Astro guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/#if-you-have-a-static-site) describes static hosting.
+The production site is a direct upload. Run `pnpm build` and `pnpm test`, then `pnpm dlx wrangler@4 pages deploy dist --project-name lone-oak-roofing --branch main` while signed in to the owning Cloudflare account. GitHub pushes do not update this copy automatically. The included Wrangler configuration is for optional Workers hosting, so Pages uses the explicitly supplied `dist` folder.
+
+## Optional Cloudflare Workers Static Assets
+
+The included `wrangler.jsonc` points to `./dist`. Serve the build at the domain root. No adapter, Worker code or environment secrets are required. Use `pnpm dlx wrangler deploy` after building to deploy the latest static files to the signed-in Cloudflare account. The [Cloudflare Astro guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/#if-you-have-a-static-site) describes static hosting.
 
 The demo deliberately disables indexing in the page metadata and `public/_headers`. Its form has no named inputs, uses a non-network method and blocks form submissions in the hosted content security policy. Before a real business launch, replace all sample material with verified content and authorized photos, review metadata, and implement a separate consent and lead-handling workflow. Revisit the demo labels, headers and indexing only after those changes.
 
